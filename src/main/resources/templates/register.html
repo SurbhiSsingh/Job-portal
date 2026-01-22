@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="ISO-8859-1"/>
+    <title>Sign Up</title>
+
+    <link th:rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}"/>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+</head>
+
+<body>
+<section class="content">
+    <div class="row">
+        <div class="col-6 coffee_mug_background"></div>
+
+        <div class="col-6">
+            <h1 class="text-center mt-5">Create User Account</h1>
+
+            <form th:action="@{/register/new}"
+                  th:object="${user}"
+                  method="post"
+                  class="p-4">
+
+                <!-- Email -->
+                <div class="form-group mb-3">
+                    <input type="email"
+                           th:field="*{email}"
+                           class="form-control"
+                           placeholder="Email"
+                           required/>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group mb-3">
+                    <input type="password"
+                           th:field="*{password}"
+                           class="form-control"
+                           placeholder="Password"
+                           minlength="8"
+                           required/>
+                </div>
+
+                <!-- User Type -->
+                <div class="form-group mb-4">
+                    <select required class="form-control" th:field="*{userTypeId}">
+    <option value="">-- Select User Type --</option>
+    <th:block th:each="type : ${getAllTypes}">
+        <option
+            th:value="${type.userTypeId}"
+            th:text="${type.userTypeName}">
+        </option>
+    </th:block>
+</select>
+
+                </div>
+
+                <button type="submit" class="btn btn-warning w-100">
+                    Save
+                </button>
+
+            </form>
+        </div>
+    </div>
+</section>
+</body>
+</html>
