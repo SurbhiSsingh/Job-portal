@@ -29,5 +29,3 @@ The project is developed using the following technologies and tools:
 - **Database**: MySQL  
 - **Build Tool**: Maven  
 
----
-
